@@ -97,7 +97,7 @@ export default function HeroRegistrationForm () {
               name='fullName'
               type='text'
               autoComplete='name'
-              placeholder='Full name'
+              placeholder='Name'
               pattern='.*\S.*'
               title='Please enter your full name.'
               maxLength={100}

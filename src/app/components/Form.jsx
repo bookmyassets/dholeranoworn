@@ -243,7 +243,7 @@ export default function PopupLeadForm() {
                 <div className={styles.inputGroup}>
                   <input ref={firstInputRef} id="popup-full-name" name="fullName" type="text"
                     autoComplete="name" value={formData.fullName} onChange={handleChange} required
-                    placeholder="Full name" />
+                    placeholder="Name" />
                 </div>
               </div>
               <div className={styles.field}>
