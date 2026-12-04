@@ -116,7 +116,7 @@ export default function Footer() {
                   Date
                 </dt>
                 <dd className="mt-1 font-special text-[length:var(--fs-special)]">
-                  <time dateTime="2026-08-08">21 & 22 November 2026</time>
+                  <time dateTime="2026-08-08">12 December 2026</time>
                 </dd>
               </div>
               <div>

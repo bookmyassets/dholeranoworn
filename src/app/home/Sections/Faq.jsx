@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "When and Where is the Dholera Investor Event?",
     answer:
-      "The Dholera Now or Never Investor event is on 21-22 November 2026 in Sector 48, Gurgaon (Gurugram), Haryana. The event is open to investors interested in understanding Dholera Smart City and residential plot investments.",
+      "The Dholera Now or Never Investor event is on 12 December 2026 in Sector 48, Gurgaon (Gurugram), Haryana. The event is open to investors interested in understanding Dholera Smart City and residential plot investments.",
   },
   {
     question: "Is Registration for the Dholera Investor Summit Free?",

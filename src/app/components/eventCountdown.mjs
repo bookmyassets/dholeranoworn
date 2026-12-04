@@ -1,6 +1,5 @@
 export const SESSIONS = [
-  { start: Date.parse("2026-11-21T09:00:00+05:30"), end: Date.parse("2026-11-21T20:00:00+05:30") },
-  { start: Date.parse("2026-11-22T09:00:00+05:30"), end: Date.parse("2026-11-22T20:00:00+05:30") },
+  { start: Date.parse("2026-12-12T10:00:00+05:30"), end: Date.parse("2026-12-12T18:00:00+05:30") },
 ];
 
 const eventTimeZone = { timeZone: "Asia/Kolkata" };
