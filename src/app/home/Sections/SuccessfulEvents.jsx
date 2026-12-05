@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react'
 import Image from 'next/image'
-import { FiArrowUpRight, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiMinus, FiPlus, FiX } from 'react-icons/fi'
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiMinus, FiPlus, FiX } from 'react-icons/fi'
 import styles from './SuccessfulEvents.module.css'
 
 function EventGallery ({ title, media, dialogRef, activeIndex, setActiveIndex }) {
@@ -63,7 +63,7 @@ function EventGallery ({ title, media, dialogRef, activeIndex, setActiveIndex })
   )
 }
 
-function EventCard ({ event, number, expanded, onSelect }) {
+function EventCard ({ event, expanded, onSelect }) {
   const id = useId()
   const headingId = `${id}-heading`
   const panelId = `${id}-panel`
@@ -71,7 +71,12 @@ function EventCard ({ event, number, expanded, onSelect }) {
   const dialogRef = useRef(null)
   const [activeMedia, setActiveMedia] = useState(null)
   const cover = event.media?.find(item => item.type === 'photo')
-  const numberLabel = String(number).padStart(2, '0')
+  const dateLabel = (
+    <span className={styles.date}>
+      <time dateTime={event.date.value}>{event.date.label}</time>
+      {event.endDate && <>–<time dateTime={event.endDate.value}>{event.endDate.label}</time></>}
+    </span>
+  )
 
   return (
     <li className={styles.card} data-expanded={expanded}>
@@ -82,7 +87,10 @@ function EventCard ({ event, number, expanded, onSelect }) {
             alt={cover.alt}
             fill
             sizes='(min-width: 64rem) min(48vw, 42rem), min(83vw, 29rem)'
-            style={{ objectPosition: cover.position }}
+            style={{
+              '--cover-position': cover.position,
+              '--cover-expanded-position': cover.expandedPosition
+            }}
           />
         </div>
       )}
@@ -95,12 +103,12 @@ function EventCard ({ event, number, expanded, onSelect }) {
           aria-disabled={expanded || undefined}
           onClick={onSelect}
         >
-          <span className={styles.number} aria-hidden='true'>{numberLabel}</span>
+          {dateLabel}
           <span className={styles.icon} aria-hidden='true'><ExpandIcon /></span>
           <span className={styles.eventTitle}>{event.title}</span>
         </button>
         <span className={`${styles.cardHeading} ${styles.staticHeading}`}>
-          <span className={styles.number} aria-hidden='true'>{numberLabel}</span>
+          {dateLabel}
           <span className={styles.eventTitle}>{event.title}</span>
         </span>
       </h3>
@@ -111,13 +119,6 @@ function EventCard ({ event, number, expanded, onSelect }) {
         aria-labelledby={headingId}
       >
         <div className={styles.meta}>
-          <span>
-            <FiCalendar aria-hidden='true' />
-            <span>
-              <time dateTime={event.date.value}>{event.date.label}</time>
-              {event.endDate && <>–<time dateTime={event.endDate.value}>{event.endDate.label}</time></>}
-            </span>
-          </span>
           <span><FiMapPin aria-hidden='true' />{event.venue}</span>
         </div>
         <p>{event.description}</p>
@@ -167,11 +168,10 @@ export default function SuccessfulEvents ({ events }) {
         <h2 id={headingId}>Our Successful <span>Events</span></h2>
       </header>
       <ul className={styles.rail} tabIndex={0} aria-label='Past events'>
-        {events.map((event, index) => (
+        {events.map(event => (
           <EventCard
             key={event.id}
             event={event}
-            number={index + 1}
             expanded={event.id === activeId}
             onSelect={() => setActiveId(event.id)}
           />

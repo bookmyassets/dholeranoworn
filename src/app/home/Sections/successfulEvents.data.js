@@ -14,7 +14,8 @@ const successfulEvents = [
         type: 'photo',
         src: `${novemberGallery}/investor-presentation.webp`,
         alt: 'A presenter shows a Dholera map to attendees gathered around a table.',
-        position: 'center 65%'
+        position: 'center 65%',
+        expandedPosition: 'center 58%'
       },
       {
         type: 'photo',
@@ -39,7 +40,7 @@ const successfulEvents = [
       }
     ],
     description:
-      'The Dholera Now or Never event brought people together to explore Dholera Smart City, its latest developments, investment opportunities, upcoming infrastructure and future growth. Attendees also met our on-ground team to learn more about opportunities in Dholera.'
+      'The DholeraNoworNever event brought investors together to explore Dholera Smart City, its latest developments, investment opportunities and future growth.'
   },
   {
     id: 'gurugram-august-2026',
@@ -60,7 +61,8 @@ const successfulEvents = [
         type: 'photo',
         src: `${chandigarhGallery}/map-presentation.webp`,
         alt: 'A presenter holds up a Dholera map for attendees seated around a table.',
-        position: '65% 45%'
+        position: '65% 45%',
+        expandedPosition: 'center 34%'
       },
       {
         type: 'photo',

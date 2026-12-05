@@ -77,6 +77,7 @@
 
 .photo img {
   object-fit: cover;
+  object-position: var(--cover-position, center);
 }
 
 .cardHeading {
@@ -115,23 +116,25 @@
   outline-offset: -4px;
 }
 
-.number,
 .icon {
   display: grid;
   width: clamp(1.625rem, 1.45rem + 0.55vw, 2.125rem);
   aspect-ratio: 1;
   place-items: center;
   border-radius: 50%;
+  border: 1px solid currentColor;
 }
 
-.number {
-  background: var(--color-accent);
+.date {
+  justify-self: start;
+  padding: clamp(0.25rem, 0.2rem + 0.2vw, 0.375rem)
+    clamp(0.5rem, 0.4rem + 0.3vw, 0.75rem);
+  border-radius: 100vmax;
+  background: var(--color-base);
+  color: var(--color-accent);
   font-family: var(--font-special);
   font-size: var(--fs-p-small);
-}
-
-.icon {
-  border: 1px solid currentColor;
+  line-height: 1.25;
 }
 
 .toggle:not([aria-disabled='true']):hover .icon {
@@ -318,6 +321,14 @@
 
   .card[data-expanded='true'] {
     flex: 3 0 0;
+  }
+
+  .card[data-expanded='true'] .photo {
+    flex-basis: clamp(11rem, 8rem + 5vw, 14rem);
+  }
+
+  .card[data-expanded='true'] .photo img {
+    object-position: var(--cover-expanded-position, var(--cover-position, center));
   }
 
   .staticHeading,
