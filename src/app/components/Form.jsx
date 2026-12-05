@@ -183,21 +183,27 @@ export default function PopupLeadForm() {
       });
 
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || result.success !== true) {
-        throw new Error(result.error || "Error submitting form");
+      const confirmed = response.status === 200 && result?.success === true;
+      const received = response.status === 202 && result?.received === true;
+      if (!confirmed && !received) {
+        throw new Error(result?.error || "Error submitting form");
+      }
+
+      setFormData({ fullName: "", mobileNumber: "" });
+      setShowThankYou(true);
+      successTimerRef.current = window.setTimeout(closePopup, 3_000);
+
+      if (received) {
+        toast.success("Your request was received. Our team will contact you shortly.");
+        return;
       }
 
       trackConfirmedRegistration();
-      setFormData({ fullName: "", mobileNumber: "" });
-      setShowThankYou(true);
       toast.success("Thank you! Your details have been submitted. Our team will contact you shortly.");
-
       trackGtmEvent("popup_form_submit", {
         form_location: "popup",
         submission_status: "api_reported_success",
       });
-
-      successTimerRef.current = window.setTimeout(closePopup, 3_000);
     } catch (error) {
       console.error("Form submission error:", error);
       const message = getLeadErrorMessage(error);

@@ -40,14 +40,21 @@ export default function HeroRegistrationForm () {
         signal: AbortSignal.timeout(25000)
       })
       const result = await response.json().catch(() => ({}))
-      if (!response.ok || result.success !== true) {
+      const confirmed = response.status === 200 && result?.success === true
+      const received = response.status === 202 && result?.received === true
+      if (!confirmed && !received) {
         throw new Error(
-          result.error || 'Unable to submit the form. Please try again.'
+          result?.error || 'Unable to submit the form. Please try again.'
         )
       }
 
-      trackConfirmedRegistration()
       form.reset()
+      if (received) {
+        setMessage('Your request was received. Our team will contact you shortly.')
+        return
+      }
+
+      trackConfirmedRegistration()
       setMessage('Thank you! Our team will contact you shortly.')
       toast.success(
         'Thank you! Your details have been submitted. Our team will contact you shortly.'
