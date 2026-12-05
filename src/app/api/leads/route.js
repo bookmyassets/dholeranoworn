@@ -73,12 +73,16 @@ export async function POST(request) {
       if (error instanceof SyntaxError) return null;
       throw error;
     });
-    const accepted = ["Created", "Updated"].includes(result?.status)
-      && result.errorMessage === ""
-      && Array.isArray(result.modifiedLeadIds)
-      && result.modifiedLeadIds.some((id) => typeof id === "string" && id.trim() !== "");
-    if (!accepted) {
-      console.error("TeleCRM did not confirm lead acceptance.");
+    const hasConfirmedStatus = ["Created", "Updated"].includes(result?.status);
+    const errorMessage = result?.errorMessage;
+    const hasNoError = errorMessage == null
+      || (typeof errorMessage === "string" && errorMessage.trim() === "");
+    if (!hasConfirmedStatus || !hasNoError) {
+      console.error("TeleCRM did not confirm lead acceptance.", {
+        httpStatus: response.status,
+        hasConfirmedStatus,
+        hasNoError,
+      });
       return NextResponse.json({
         error: result?.status === "Error"
           ? "The lead service reported an error and did not accept your details. Please contact our team."
