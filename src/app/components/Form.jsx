@@ -78,6 +78,7 @@ export default function PopupLeadForm() {
   });
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const submittingRef = useRef(false);
   const firstInputRef = useRef(null);
   const previousFocusRef = useRef(null);
   const successTimerRef = useRef(null);
@@ -203,16 +204,19 @@ export default function PopupLeadForm() {
       setErrorMessage(message);
       toast.error(message);
     } finally {
+      submittingRef.current = false;
       setIsLoading(false);
     }
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    if (submittingRef.current) return;
     setErrorMessage("");
 
     if (!validateForm()) return;
 
+    submittingRef.current = true;
     setIsLoading(true);
     submitLead();
   };

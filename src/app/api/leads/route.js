@@ -69,16 +69,14 @@ export async function POST(request) {
       );
     }
 
-    const responseText = (await response.text()).trim();
-    let result;
-    try {
-      result = JSON.parse(responseText);
-    } catch {
-      result = null;
-    }
-    const accepted = result
-      ? ["Created", "Updated"].includes(result.status) && !result.errorMessage
-      : /^(ok|success)$/i.test(responseText);
+    const result = await response.json().catch((error) => {
+      if (error instanceof SyntaxError) return null;
+      throw error;
+    });
+    const accepted = ["Created", "Updated"].includes(result?.status)
+      && result.errorMessage === ""
+      && Array.isArray(result.modifiedLeadIds)
+      && result.modifiedLeadIds.some((id) => typeof id === "string" && id.trim() !== "");
     if (!accepted) {
       console.error("TeleCRM did not confirm lead acceptance.");
       return NextResponse.json({
