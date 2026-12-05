@@ -71,7 +71,8 @@ export async function POST(request) {
 
     const responseBody = (await response.text()).trim();
     if (response.status === 200 && !response.redirected && /^ok$/i.test(responseBody)) {
-      return NextResponse.json({ received: true }, { status: 202 });
+      // The production Async endpoint acknowledges submissions with plain OK.
+      return NextResponse.json({ success: true });
     }
 
     let result;
