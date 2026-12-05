@@ -69,19 +69,34 @@ export async function POST(request) {
       );
     }
 
-    const result = await response.json().catch((error) => {
-      if (error instanceof SyntaxError) return null;
-      throw error;
-    });
+    const responseBody = (await response.text()).trim();
+    let result;
+    let isJson = false;
+    try {
+      result = JSON.parse(responseBody);
+      isJson = true;
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+    }
     const hasConfirmedStatus = ["Created", "Updated"].includes(result?.status);
     const errorMessage = result?.errorMessage;
     const hasNoError = errorMessage == null
       || (typeof errorMessage === "string" && errorMessage.trim() === "");
     if (!hasConfirmedStatus || !hasNoError) {
+      const isAcknowledgment = /^(ok|success)$/i.test(
+        typeof result === "string" ? result : responseBody,
+      );
       console.error("TeleCRM did not confirm lead acceptance.", {
         httpStatus: response.status,
         hasConfirmedStatus,
         hasNoError,
+        responseBytes: Buffer.byteLength(responseBody),
+        responseRedirected: response.redirected,
+        isJson,
+        isJsonArray: Array.isArray(result),
+        isAcknowledgment,
+        hasStatusField: Object.hasOwn(result ?? {}, "status"),
+        hasDataField: Object.hasOwn(result ?? {}, "data"),
       });
       return NextResponse.json({
         error: result?.status === "Error"
