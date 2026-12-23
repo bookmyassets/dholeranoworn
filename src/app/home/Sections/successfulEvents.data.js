@@ -41,7 +41,7 @@ const successfulEvents = [
       }
     ],
     description:
-      'The DholeraNoworNever event brought investors together to explore Dholera Smart City, its latest developments, investment opportunities and future growth.'
+      'The Dholera Investor Meetup in Gurgaon went beyond property discussions, helping investors discover what drives real estate growth in Dholera Smart City, identify promising plot locations and explore long-term investment opportunities through 1 on 1 discussion with our experts.'
   },
   {
     id: 'gurgaon-november-2026',
