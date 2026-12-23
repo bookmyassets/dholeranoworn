@@ -1,8 +1,48 @@
+const decemberGallery = '/events/gurugram-december-2026'
 const novemberGallery = '/events/gurgaon-november-2026'
 const chandigarhGallery = '/events/chandigarh-november-2025'
 
 // Newest first so the showcase opens with the latest event.
 const successfulEvents = [
+  {
+    id: 'gurugram-december-2026',
+    title: 'Dholera Investor Meetup',
+    date: { value: '2026-12-12', label: '12 December 2026' },
+    venue: 'Sector 48, Gurugram',
+    media: [
+      {
+        type: 'photo',
+        src: `${decemberGallery}/investor-presentation.webp`,
+        alt: 'A presenter speaks to attendees seated around a table at the Gurugram meetup.',
+        position: 'center 65%',
+        expandedPosition: 'center 58%'
+      },
+      {
+        type: 'photo',
+        src: `${decemberGallery}/table-discussion.webp`,
+        alt: 'Three people review materials around a table at the Gurugram meetup.'
+      },
+      {
+        type: 'photo',
+        src: `${decemberGallery}/attendee-consultation.webp`,
+        alt: 'Three people sit around a table with a laptop and a Dholera map.'
+      },
+      {
+        type: 'video',
+        src: `${decemberGallery}/meetup-1.mp4`,
+        poster: `${decemberGallery}/meetup-1-poster.webp`,
+        label: '12 December Gurugram meetup video 1'
+      },
+      {
+        type: 'video',
+        src: `${decemberGallery}/meetup-2.mp4`,
+        poster: `${decemberGallery}/meetup-2-poster.webp`,
+        label: '12 December Gurugram meetup video 2'
+      }
+    ],
+    description:
+      'The DholeraNoworNever event brought investors together to explore Dholera Smart City, its latest developments, investment opportunities and future growth.'
+  },
   {
     id: 'gurgaon-november-2026',
     title: 'Dholera Event in Gurgaon',
