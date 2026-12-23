@@ -70,7 +70,7 @@ function EventCard ({ event, expanded, onSelect }) {
   const ExpandIcon = expanded ? FiMinus : FiPlus
   const dialogRef = useRef(null)
   const [activeMedia, setActiveMedia] = useState(null)
-  const cover = event.media?.find(item => item.type === 'photo')
+  const cover = event.cover ?? event.media?.find(item => item.type === 'photo')
   const dateLabel = (
     <span className={styles.date}>
       <time dateTime={event.date.value}>{event.date.label}</time>

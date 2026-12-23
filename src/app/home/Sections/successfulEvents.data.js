@@ -87,6 +87,11 @@ const successfulEvents = [
     title: 'Dholera Investor Meet – Gurgaon',
     date: { value: '2026-08-08', label: '8 August 2026' },
     venue: 'Sector 48, Gurugram',
+    cover: {
+      src: '/events/gurugram-august-2026/investor-discussion.webp',
+      alt: 'Three people discuss a plot layout around a table at the Gurgaon investor meetup.',
+      position: 'center 65%'
+    },
     description:
       "An investor meetup covering Dholera's infrastructure development, residential plot opportunities, property documentation and long-term investment considerations.",
     collaboration: 'BookMyAssets and Dholera: Now or Never'
