@@ -52,6 +52,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-accent);
+  color: var(--color-base);
 }
 
 .icon svg {
@@ -98,7 +99,10 @@
     background: transparent;
   }
 
-  .venue { grid-column: auto; }
+  .venue {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
 
   .date {
     padding-inline-start: calc(var(--notch) + 0.375rem);
@@ -108,28 +112,28 @@
   .date .icon { display: none; }
 
   .icon {
-    width: clamp(1.25rem, 4cqi, 2.4rem);
+    width: clamp(1.25rem, 3.6cqi, 2rem);
     background: transparent;
+    color: var(--color-accent);
   }
 
   .icon svg {
     width: 100%;
     height: 100%;
-    stroke-width: 1.5;
   }
 
   .detailLabel {
     margin-bottom: clamp(0.125rem, 0.45cqi, 0.25rem);
-    font-family: var(--font-special);
-    font-size: clamp(0.625rem, 1.65cqi, 0.875rem);
-    letter-spacing: 0.1em;
+    font-family: var(--font-body);
+    font-size: clamp(0.625rem, 1.45cqi, 0.8125rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .value {
-    font-family: var(--font-special);
-    font-size: clamp(0.75rem, 2.75cqi, 1.4rem);
-    font-weight: 400;
+    font-family: var(--font-body);
+    font-size: clamp(0.75rem, 2.35cqi, 1.25rem);
   }
 
   .ticketDate {
@@ -137,11 +141,14 @@
     align-items: center;
     gap: clamp(0.4rem, 1.8cqi, 1.25rem);
     text-transform: uppercase;
-    line-height: 1;
+    font-family: var(--font-special);
+    font-size: clamp(0.875rem, 2.15cqi, 1.1875rem);
+    font-weight: 400;
+    line-height: 1.12;
   }
 
   .day {
-    font-family: var(--font-special);
-    font-size: clamp(2rem, 7.1cqi, 4.5rem);
+    font-size: clamp(2rem, 6cqi, 3.5rem);
+    line-height: 1;
   }
 }

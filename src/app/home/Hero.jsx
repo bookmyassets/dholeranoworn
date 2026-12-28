@@ -7,7 +7,7 @@ import mobileHeroimg from "@/assets/bgImg-mobile.webp";
 import HeroRegistrationForm from "@/app/components/HeroRegistrationForm";
 import EventCountdown, { useEventCountdown } from "@/app/components/EventCountdown";
 import { EVENT_VENUE, getEventSchedule } from "@/app/components/eventCountdown.mjs";
-import { FiCalendar, FiClock, FiMapPin } from "react-icons/fi";
+import { FaCalendarDays, FaClock, FaLocationDot } from "react-icons/fa6";
 import styles from "./Hero.module.css";
 
 const { dates, timings } = getEventSchedule();
@@ -24,7 +24,7 @@ function HeroEventSchedule() {
 
       <div className={styles.schedule} role="group" aria-label="Event details">
         <div className={`${styles.detail} ${styles.date}`}>
-          <span className={styles.icon}><FiCalendar aria-hidden="true" /></span>
+          <span className={styles.icon}><FaCalendarDays aria-hidden="true" /></span>
           <dl className={styles.detailText}>
             <dt className="sr-only">Date</dt>
             <dd className={styles.value}>
@@ -46,7 +46,7 @@ function HeroEventSchedule() {
           </dl>
         </div>
         <div className={styles.detail}>
-          <span className={styles.icon}><FiClock aria-hidden="true" /></span>
+          <span className={styles.icon}><FaClock aria-hidden="true" /></span>
           <dl className={styles.detailText}>
             <dt className={`sr-only lg:not-sr-only ${styles.detailLabel}`}>Time</dt>
             {timings.map(({ date, label, range }) => (
@@ -58,7 +58,7 @@ function HeroEventSchedule() {
           </dl>
         </div>
         <div className={`${styles.detail} ${styles.venue}`}>
-          <span className={styles.icon}><FiMapPin aria-hidden="true" /></span>
+          <span className={styles.icon}><FaLocationDot aria-hidden="true" /></span>
           <dl className={styles.detailText}>
             <dt className={`sr-only lg:not-sr-only ${styles.detailLabel}`}>Venue</dt>
             <dd className={styles.value}>{EVENT_VENUE}</dd>
