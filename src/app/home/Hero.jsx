@@ -6,11 +6,12 @@ import heroimg from "@/assets/bgImg.webp";
 import mobileHeroimg from "@/assets/bgImg-mobile.webp";
 import HeroRegistrationForm from "@/app/components/HeroRegistrationForm";
 import EventCountdown, { useEventCountdown } from "@/app/components/EventCountdown";
-import { getEventSchedule } from "@/app/components/eventCountdown.mjs";
-import { FiCalendar, FiClock } from "react-icons/fi";
+import { EVENT_VENUE, getEventSchedule } from "@/app/components/eventCountdown.mjs";
+import { FiCalendar, FiClock, FiMapPin } from "react-icons/fi";
 import styles from "./Hero.module.css";
 
 const { dates, timings } = getEventSchedule();
+const [eventDay, eventMonth, eventYear] = dates.length === 1 ? dates[0].label.split(" ") : [];
 
 function HeroEventSchedule() {
   const countdown = useEventCountdown();
@@ -21,36 +22,49 @@ function HeroEventSchedule() {
         <EventCountdown countdown={countdown} />
       </div>
 
-      {countdown && countdown.phase !== "ended" && (
-        <div className={styles.schedule} role="group" aria-label="Event dates and timings">
-          <div className={styles.detail}>
-            <span className={styles.icon}><FiCalendar aria-hidden="true" /></span>
-            <dl className={styles.detailText}>
-              <dt>Event dates</dt>
-              <dd className={styles.value}>
-                {dates.map(({ date, label }, index) => (
-                  <Fragment key={date}>
-                    {index > 0 && (index === dates.length - 1 ? " & " : ", ")}
-                    <time dateTime={date}>{label}</time>
-                  </Fragment>
-                ))}
-              </dd>
-            </dl>
-          </div>
-          <div className={styles.detail}>
-            <span className={styles.icon}><FiClock aria-hidden="true" /></span>
-            <dl className={styles.detailText}>
-              <dt>Event timings</dt>
-              {timings.map(({ date, label, range }) => (
-                <dd key={`${date ?? ""}-${range}`} className={styles.value}>
-                  {label && <><time dateTime={date}>{label}</time>{": "}</>}
-                  <span className={styles.timeRange}>{range}</span>
-                </dd>
+      <div className={styles.schedule} role="group" aria-label="Event details">
+        <div className={`${styles.detail} ${styles.date}`}>
+          <span className={styles.icon}><FiCalendar aria-hidden="true" /></span>
+          <dl className={styles.detailText}>
+            <dt className="sr-only">Date</dt>
+            <dd className={styles.value}>
+              {eventYear ? (
+                <time dateTime={dates[0].date}>
+                  <span className="lg:sr-only">{eventDay} {eventMonth.slice(0, 3)} {eventYear}</span>
+                  <span className={styles.ticketDate} aria-hidden="true">
+                    <span className={styles.day}>{eventDay.padStart(2, "0")}</span>
+                    <span>{eventMonth.slice(0, 3)}<br />{eventYear}</span>
+                  </span>
+                </time>
+              ) : dates.map(({ date, label }, index) => (
+                <Fragment key={date}>
+                  {index > 0 && (index === dates.length - 1 ? " & " : ", ")}
+                  <time dateTime={date}>{label}</time>
+                </Fragment>
               ))}
-            </dl>
-          </div>
+            </dd>
+          </dl>
         </div>
-      )}
+        <div className={styles.detail}>
+          <span className={styles.icon}><FiClock aria-hidden="true" /></span>
+          <dl className={styles.detailText}>
+            <dt className={`sr-only lg:not-sr-only ${styles.detailLabel}`}>Time</dt>
+            {timings.map(({ date, label, range }) => (
+              <dd key={`${date ?? ""}-${range}`} className={styles.value}>
+                {label && <><time dateTime={date}>{label}</time>{": "}</>}
+                {range.replace(/:00(?= [AP]M)/g, "")} IST
+              </dd>
+            ))}
+          </dl>
+        </div>
+        <div className={`${styles.detail} ${styles.venue}`}>
+          <span className={styles.icon}><FiMapPin aria-hidden="true" /></span>
+          <dl className={styles.detailText}>
+            <dt className={`sr-only lg:not-sr-only ${styles.detailLabel}`}>Venue</dt>
+            <dd className={styles.value}>{EVENT_VENUE}</dd>
+          </dl>
+        </div>
+      </div>
     </>
   );
 }
@@ -109,11 +123,11 @@ export default function Hero() {
 
       <div className="absolute inset-0 bg-ink/80" />
 
-      <div className="hero-layout relative z-10 mx-auto grid min-h-screen w-full max-w-[90rem] grid-cols-1 items-center px-[clamp(1rem,0.5rem+4vw,4rem)] pt-[clamp(8rem,6rem+4vw,10rem)] pb-[clamp(3rem,2rem+4vw,6rem)]">
+      <div className="hero-layout relative z-10 mx-auto grid min-h-screen w-full max-w-[108rem] grid-cols-1 items-center px-[clamp(1rem,5.5vw,6rem)] pt-[calc(var(--header-height)+clamp(1rem,3vw,3rem))] pb-[clamp(4rem,3rem+4vw,8rem)]">
         <div className={`min-w-0 ${styles.content}`}>
           <h1 className={styles.title}>
             <span className={styles.titleLine}>Dholera's biggest</span>{" "}
-            <span className={styles.titleLine}>investor meetup in <span className="text-accent">Gurgaon</span></span>
+            <span className={styles.titleLine}>investor meetup in <span className="text-accent">Noida</span></span>
           </h1>
           <p className={styles.subtitle}>
             Understand Dholera Before You Invest

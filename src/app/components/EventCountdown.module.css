@@ -1,7 +1,7 @@
 .countdown {
   --digit-height: clamp(2rem, 1.75rem + 0.65vw, 2.625rem);
   width: 100%;
-  max-width: clamp(18rem, 15rem + 15vw, 23rem);
+  max-width: clamp(24rem, 50vw, 28rem);
   color: var(--color-base);
 }
 
@@ -32,7 +32,7 @@
 
 .unit {
   min-width: 0;
-  padding: clamp(0.5rem, 0.4rem + 0.3vw, 0.6875rem) clamp(0.25rem, 0.2rem + 0.2vw, 0.4375rem);
+  padding: clamp(0.625rem, 2.65cqi, 1.0625rem) clamp(0.25rem, 0.2rem + 0.2vw, 0.4375rem);
   border: 1px solid var(--color-base);
   border-radius: clamp(0.5rem, 0.4rem + 0.4vw, 0.75rem);
   background: var(--color-ink);
@@ -42,7 +42,7 @@
   display: flex;
   justify-content: center;
   gap: 0;
-  font-size: clamp(1.5rem, 1.3rem + 0.65vw, 2rem);
+  font-size: clamp(1.5rem, 8.25cqi, 2rem);
 }
 
 .digit {
@@ -99,11 +99,11 @@
 @media (min-width: 64rem) {
   .countdown {
     --digit-height: clamp(2.75rem, 2.25rem + 0.65vw, 3.125rem);
-    max-width: clamp(25rem, 22rem + 5vw, 28rem);
+    max-width: min(64cqi, 30rem);
   }
 
   .unit {
-    padding-block: clamp(0.625rem, 0.5rem + 0.25vw, 0.875rem);
+    padding-block: clamp(0.625rem, 2.2cqi, 1rem);
   }
 
   .digits { font-size: clamp(2rem, 1.5rem + 0.65vw, 2.375rem); }

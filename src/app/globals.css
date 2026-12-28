@@ -159,16 +159,16 @@ body {
 
 /* Inline hero registration */
 .hero-layout {
-  gap: clamp(2.5rem, 1rem + 4vw, 5rem);
+  gap: clamp(2.25rem, 1.25rem + 4vw, 6rem);
 }
 
 .hero-registration {
   min-width: 0;
   width: 100%;
-  max-width: clamp(20rem, 34vw, 29rem);
+  max-width: clamp(30rem, 34vw, 33rem);
   justify-self: center;
   scroll-margin-top: clamp(8rem, 6rem + 4vw, 10rem);
-  padding: clamp(1.25rem, 0.96875rem + 1.25vw, 2rem);
+  padding: clamp(1rem, 0.65rem + 1.3vw, 2.25rem);
   border: 1px solid var(--color-accent);
   border-radius: clamp(1.25rem, 0.9rem + 1vw, 2rem);
   background: var(--color-ink);
@@ -194,7 +194,7 @@ body {
 
 .hero-registration h2 {
   font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
+  font-size: clamp(1.125rem, 0.8rem + 1.1vw, 1.75rem);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -324,7 +324,7 @@ body {
 
 @media (min-width: 64rem) {
   .hero-layout {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 
   .hero-registration {

@@ -2,30 +2,30 @@ import styles from "./Faq.module.css";
 
 const faqs = [
   {
-    question: "What is Dholera Now or Never Investor Event in Gurgaon?",
+    question: "Who is DholeraNoworNever?",
     answer:
-      "Dholera Now or Never is a Dholera Smart City investment event in Gurgaon. It is a face-to-face session designed to show you where Dholera stands today and help you understand the opportunity with greater clarity.",
+      "DholeraNowOrNever is a real estate platform focused on Dholera Smart City. We help investors understand Dholera's latest developments, explore land investment opportunities and make informed investment decisions through expert guidance and on ground insights.",
   },
   {
     question: "Is Dholera Smart City a Good Investment?",
     answer:
-      "Yes, Dholera Smart City is a good investment due to government-backed industrial development, improving connectivity, and planned infrastructure.",
+      "Yes, Dholera Smart City is a good long term  investment due to government backed development, excellent connectivity, and planned residential and commercial zones.",
   },
   {
     question: "Why should investors attend the Dholera Investor Meetup ?",
     answer:
-      "Investors should attend the Dholera Investor Meetup to understand vision of Dholera Smart City, explore real estate investment opportunities, and get insights from the on-ground team.",
+      "Investors should attend the Dholera Investor Meetup to understand the vision of Dholera Smart City, explore real estate investment opportunities, and get insights from the on ground team.",
   },
   {
     question: "When and Where is the Dholera Investor Event?",
     answer:
-      "The Dholera Now or Never Investor event is on 12 December 2026 in Sector 48, Gurgaon (Gurugram), Haryana. The event is open to investors interested in understanding Dholera Smart City and residential plot investments.",
+      "The Dholera Now or Never Investor event is on 09 January 2027  in sector 63, Noida. The event is open to investors interested in understanding Dholera Smart City and residential plot investments.",
   },
   {
     question: "Is Registration for the Dholera Investor Summit Free?",
     answer: (
       <>
-        Yes, Dholera Now or Never Investor Summit 2026 offers free registration.
+        Yes, DholeraNoworNever Investor event is free for investors.
         Simply fill out the registration form at{" "}
         <a href="https://www.dholeranowornever.com">dholeranowornever.com</a>{" "}
         to register for the event.

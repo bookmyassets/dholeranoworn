@@ -116,7 +116,7 @@ export default function Footer() {
                   Date
                 </dt>
                 <dd className="mt-1 font-special text-[length:var(--fs-special)]">
-                  <time dateTime="2026-08-08">12 December 2026</time>
+                  <time dateTime="2027-01-09">9 January 2027</time>
                 </dd>
               </div>
               <div>
@@ -124,7 +124,7 @@ export default function Footer() {
                   Location
                 </dt>
                 <dd className="mt-1 font-special text-[length:var(--fs-special)]">
-                  Unit 601, 6th floor, Jmd Megapolis, Sec 48, Gurgaon 122018
+                  Sector 63, Noida
                 </dd>
               </div>
               <div>
