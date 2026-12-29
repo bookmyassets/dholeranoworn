@@ -199,6 +199,9 @@
   .trendsetterDetails {
     order: 2;
   }
+  .trendsetter .eyebrow {
+    margin-top: 0;
+  }
 }
 
 @media (max-width: 47.999rem) {
@@ -208,16 +211,6 @@
   .trendsetterQuotes blockquote {
     text-align: left;
   }
-}
-
-.artwork {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  color: var(--color-accent);
-  pointer-events: none;
 }
 
 .attendLayout {

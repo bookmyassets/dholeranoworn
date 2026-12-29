@@ -52,23 +52,6 @@ const serviceIcons = [
   FiHome
 ]
 
-function SectionArtwork () {
-  return (
-    <svg
-      className={styles.artwork}
-      viewBox='0 0 1440 740'
-      preserveAspectRatio='xMidYMax slice'
-      fill='none'
-      aria-hidden='true'
-    >
-      <g stroke='currentColor' strokeWidth='1'>
-        <path d='M0 680H1440M65 680v-28h20v28m12 0v-59h25v59m14 0v-34h19v34m17 0v-92h26v92m16 0v-123l32 12v111m15 0v-47h22v47m18 0v-99h29v99m18 0v-143l30-18 22 18v143m-38-150v150m14-158v158m38 0v-62h20v62m15 0v-94l29-15 22 15v94m-35-100v100m52 0v-40h24v40m18 0v-85l29-12v97' />
-        <path d='M680 740c100-95 235-49 412-111s194-127 348-160M905 740c-145-89 140-52 296-132s152-126 239-157M930 740c-143-81 131-53 287-132s147-117 223-144M1440 0c-57 88-87 137-177 191' />
-      </g>
-    </svg>
-  )
-}
-
 export default function EventDetails () {
   return (
     <>
@@ -77,7 +60,6 @@ export default function EventDetails () {
         aria-labelledby='why-attend-title'
         className={`content-section ${styles.attend}`}
       >
-        <SectionArtwork />
         <div className={styles.attendLayout}>
           <div className={styles.intro} data-reveal>
             <h1 id='why-attend-title' className={styles.title}>
@@ -110,6 +92,8 @@ export default function EventDetails () {
           <div className={styles.action} data-reveal>
             <TrackedCtaLink
               href="https://wa.me/919910994247?text=Hi%20I'm%20Registering%20for%20Event"
+              target="_blank"
+              rel="noopener"
               className={styles.cta}
               gtmCtaName='reserve_your_slot_today'
               gtmLocation='why_attend'
@@ -170,7 +154,6 @@ export default function EventDetails () {
         aria-labelledby='services-title'
         className={`content-section ${styles.attend}`}
       >
-        <SectionArtwork />
         <div className={`${styles.attendLayout} ${styles.servicesLayout}`}>
           <div className={styles.intro} data-reveal>
             <h2 id='services-title' className={styles.title}>

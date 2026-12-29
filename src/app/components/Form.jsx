@@ -9,7 +9,7 @@ import styles from "./Form.module.css";
 
 const OPEN_POPUP_EVENT = "open-dholera-popup-form";
 const FORM_CONFIG = {
-  title: "Reserve Your Exclusive Slot",
+  title: "Reserve Your Slot",
 };
 
 export function PopupFormButton({
