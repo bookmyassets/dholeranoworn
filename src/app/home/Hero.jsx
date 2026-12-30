@@ -1,11 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import { Fragment } from "react";
 import heroimg from "@/assets/bgImg.webp";
 import mobileHeroimg from "@/assets/bgImg-mobile.webp";
+import smallMobileHeroimg from "@/assets/bgImg-mobile-640.webp";
 import HeroRegistrationForm from "@/app/components/HeroRegistrationForm";
-import EventCountdown, { useEventCountdown } from "@/app/components/EventCountdown";
+import EventCountdown from "@/app/components/EventCountdown";
 import { EVENT_VENUE, getEventSchedule } from "@/app/components/eventCountdown.mjs";
 import { FaCalendarDays, FaClock, FaLocationDot } from "react-icons/fa6";
 import styles from "./Hero.module.css";
@@ -14,12 +13,10 @@ const { dates, timings } = getEventSchedule();
 const [eventDay, eventMonth, eventYear] = dates.length === 1 ? dates[0].label.split(" ") : [];
 
 function HeroEventSchedule() {
-  const countdown = useEventCountdown();
-
   return (
     <>
       <div className={styles.countdown}>
-        <EventCountdown countdown={countdown} />
+        <EventCountdown />
       </div>
 
       <div className={styles.schedule} role="group" aria-label="Event details">
@@ -77,7 +74,7 @@ export default function Hero() {
           {/* One small portrait request on mobile; no competing desktop preload. */}
           <source
             media="(max-width: 47.999rem)"
-            srcSet={`${mobileHeroimg.src} ${mobileHeroimg.width}w`}
+            srcSet={`${smallMobileHeroimg.src} ${smallMobileHeroimg.width}w, ${mobileHeroimg.src} ${mobileHeroimg.width}w`}
             sizes="115vw"
           />
           <Image

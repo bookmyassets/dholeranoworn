@@ -6,26 +6,7 @@ import styles from "./EventCountdown.module.css";
 
 const LABELS = ["Days", "Hours", "Minutes", "Seconds"];
 
-function FlipDigit({ value }) {
-  const [digits, setDigits] = useState({ current: value, previous: value });
-  if (digits.current !== value) {
-    setDigits({ current: value, previous: digits.current });
-  }
-  const animate = digits.previous !== "-" && digits.previous !== digits.current;
-  return (
-    <span className={styles.digit}>
-      <span className={styles.number}>{value}</span>
-      {animate && (
-        <span key={value} className={styles.flip}>
-          <span className={styles.top}><span>{digits.previous}</span></span>
-          <span className={styles.bottom}><span>{value}</span></span>
-        </span>
-      )}
-    </span>
-  );
-}
-
-export function useEventCountdown() {
+function useEventCountdown() {
   // Identical server and initial client render; fixed tile geometry reserves space.
   const [countdown, setCountdown] = useState(null);
   useEffect(() => {
@@ -49,7 +30,8 @@ export function useEventCountdown() {
   return countdown;
 }
 
-export default function EventCountdown({ countdown }) {
+export default function EventCountdown() {
+  const countdown = useEventCountdown();
   const values = countdown?.values ?? ["--", "--", "--", "--"];
   const timerLabel = countdown
     ? `${countdown.status}${countdown.phase === "ended" ? "" : `: ${values.map((value, index) => `${Number(value)} ${LABELS[index].toLowerCase()}`).join(", ")}`}`
@@ -62,7 +44,9 @@ export default function EventCountdown({ countdown }) {
         {values.map((value, index) => (
           <div className={styles.unit} key={LABELS[index]} aria-hidden="true">
             <div className={styles.digits}>
-              {Array.from(value, (digit, position) => <FlipDigit key={position} value={digit} />)}
+              {Array.from(value, (digit, position) => (
+                <span className={styles.digit} key={position}>{digit}</span>
+              ))}
             </div>
             <span className={styles.label}>{LABELS[index]}</span>
           </div>
