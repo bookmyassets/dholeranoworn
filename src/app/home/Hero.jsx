@@ -4,7 +4,7 @@ import heroimg from "@/assets/bgImg.webp";
 import mobileHeroimg from "@/assets/bgImg-mobile.webp";
 import smallMobileHeroimg from "@/assets/bgImg-mobile-640.webp";
 import HeroRegistrationForm from "@/app/components/HeroRegistrationForm";
-import EventCountdown from "@/app/components/EventCountdown";
+import EventCountdown from "@/app/components/EventCountdown.jsx";
 import { EVENT_VENUE, getEventSchedule } from "@/app/components/eventCountdown.mjs";
 import { FaCalendarDays, FaClock, FaLocationDot } from "react-icons/fa6";
 import styles from "./Hero.module.css";
