@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
   FaFacebookF,
-  // FaInstagram,
+  FaInstagram,
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
@@ -19,12 +19,11 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  // Restore this entry with the new DNON Instagram profile URL.
-  // {
-  //   label: "Instagram",
-  //   href: "https://www.instagram.com/dholeranowornever?igsh=ZzMxZWhhZnRyOHdm",
-  //   icon: FaInstagram,
-  // },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/dholeranowornever2027/",
+    icon: FaInstagram,
+  },
   {
     label: "Facebook",
     href: "https://www.facebook.com/share/1Gnydg8T3H/?mibextid=wwXIfr",
