@@ -472,3 +472,25 @@ body {
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-register:not(:hover):not(:focus-visible) {
+    animation: navbar-register-glow 2s ease-in-out infinite;
+  }
+}
+
+@keyframes navbar-register-glow {
+  0%, 100% {
+    background-color: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink));
+    box-shadow: 0 0 0.4rem color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+
+  50% {
+    background-color: color-mix(in srgb, var(--color-accent) 94%, var(--color-base));
+    box-shadow:
+      0 0 0.55rem 0.15rem var(--color-accent),
+      0 0 1.3rem 0.4rem color-mix(in srgb, var(--color-accent) 85%, transparent),
+      0 0 2rem 0.55rem color-mix(in srgb, var(--color-accent) 45%, transparent),
+      inset 0 0 0.45rem color-mix(in srgb, var(--color-base) 45%, transparent);
+  }
+}
